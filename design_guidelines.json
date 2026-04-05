@@ -1,0 +1,144 @@
+{
+  "theme_and_archetype": {
+    "domain": "Defence & Police Pre-Recruitment Training Institute",
+    "theme": "Light with Dark Command-Center Accents",
+    "archetype": "Archetype 2 (Performance Pro / Tactical)",
+    "reasoning": "High energy, command-center feel, discipline, and authority needed for a military/police coaching academy. Incorporates patriotic Indian colors (Saffron) as accents against a tactical base (Navy/Olive)."
+  },
+  "typography": {
+    "strategy": "The 'Swiss Brutalist' / Tactical - Radical weight contrast.",
+    "heading_font": "Barlow Condensed",
+    "body_font": "DM Sans",
+    "installation": "yarn add @fontsource/barlow-condensed @fontsource/dm-sans",
+    "css_import": "import '@fontsource/barlow-condensed/700.css';\nimport '@fontsource/barlow-condensed/900.css';\nimport '@fontsource/dm-sans/400.css';\nimport '@fontsource/dm-sans/500.css';\nimport '@fontsource/dm-sans/700.css';",
+    "tailwind_config": {
+      "fontFamily": {
+        "heading": ["'Barlow Condensed'", "sans-serif"],
+        "body": ["'DM Sans'", "sans-serif"]
+      }
+    },
+    "rules": [
+      "H1 (Hero): max `text-6xl`, tightly tracked `tracking-tighter`, `font-black`",
+      "Overlines/Labels: Uppercase, `text-xs` or `text-sm`, `tracking-[0.2em]`, text-accent",
+      "Line Height: `leading-none` for headers, `leading-relaxed` for body"
+    ]
+  },
+  "color_palette": {
+    "description": "Tactical Minimalism. Deep Obsidian Blue anchor, Pure White for clarity, Olive Green for military grounding, and Saffron Orange as the kinetic trigger.",
+    "tailwind_hsl": {
+      "light": {
+        "--background": "210 40% 98%",
+        "--foreground": "216 65% 11%",
+        "--card": "0 0% 100%",
+        "--card-foreground": "216 65% 11%",
+        "--primary": "216 65% 11%",
+        "--primary-foreground": "210 40% 98%",
+        "--secondary": "80 45% 25%",
+        "--secondary-foreground": "0 0% 100%",
+        "--accent": "29 100% 60%",
+        "--accent-foreground": "216 65% 11%",
+        "--destructive": "0 84.2% 60.2%",
+        "--destructive-foreground": "0 0% 98%",
+        "--border": "214 32% 91%",
+        "--input": "214 32% 91%",
+        "--ring": "29 100% 60%"
+      },
+      "dark": {
+        "--background": "222 47% 11%",
+        "--foreground": "210 40% 98%",
+        "--card": "217 33% 17%",
+        "--card-foreground": "210 40% 98%",
+        "--primary": "210 40% 98%",
+        "--primary-foreground": "222 47% 11%",
+        "--secondary": "80 45% 25%",
+        "--secondary-foreground": "0 0% 100%",
+        "--accent": "29 100% 60%",
+        "--accent-foreground": "222 47% 11%",
+        "--border": "217 33% 17%",
+        "--input": "217 33% 17%",
+        "--ring": "29 100% 60%"
+      }
+    },
+    "contrast_rules": [
+      "No full-screen gradients. Use solid colors or very subtle textures.",
+      "Replace soft shadows with 1px solid strokes or 2px 'Inner Glow' highlights.",
+      "Use high-saturation Saffron orange blocks ONLY for progress bars, primary CTAs, or alert badges.",
+      "Hover state color must be a lighter hue of ACTIVE state color with explicit text color defined."
+    ]
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing (p-8 to p-24) on Marketing; Dense, strict 'Control Room' grids on Admin.",
+    "marketing_page": {
+      "grid": "Mode A: The 'Tetris' Grid",
+      "rules": "Asymmetry. grid-cols-1 md:grid-cols-12, wide gaps (gap-8 to gap-12). Overlapping elements."
+    },
+    "admin_dashboard": {
+      "grid": "Mode B: The 'Control Room' Grid",
+      "rules": "Density. grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Tight gaps (gap-4). Every pixel utilized via h-full on children."
+    },
+    "borders_and_radius": "Subtle roundness (max 8px border-radius `rounded-md` or `rounded-sm`) to maintain a disciplined, tactical feel."
+  },
+  "surfaces_and_micro_themes": {
+    "public_header": "Glassmorphism: bg-white/70, backdrop-blur-xl, 1px inner border-white/40.",
+    "dashboard_cards": "Grid Borders/Technical look: border-collapse style layout or flat solid surfaces with 1px border-border, NO soft shadows.",
+    "hero_overlay": "Max overlay opacity: bg-black/50. If image is dark, use gradient overlay (from-black/70 to-transparent)."
+  },
+  "motion_and_interactions": {
+    "animations": [
+      "Hover states: Slight lift (-translate-y-1) and subtle shadow for cards.",
+      "Focus states: Must have higher contrast (focus:ring-2 focus:ring-accent).",
+      "Marquee: Use react-fast-marquee for success stories or 'Admissions Open' alerts - Kinetic Texture style (bold, slow)."
+    ],
+    "libraries": "framer-motion, react-fast-marquee, lucide-react (icons)"
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "strategy": "Sharp, standard icons to maintain the 'Control Room' feel.",
+    "images": [
+      {
+        "category": "hero",
+        "url": "https://images.unsplash.com/photo-1759872139708-621b09991ab4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxtaWxpdGFyeSUyMGNhZGV0cyUyMHRyYWluaW5nJTIwb3V0ZG9vcnxlbnwwfHx8fDE3NzU0MDA2MTB8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Cadets/Soldiers gathered in a forest clearing during training. High energy."
+      },
+      {
+        "category": "hero_sunset",
+        "url": "https://images.unsplash.com/photo-1600534446672-97febfec521e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBhcm15JTIwc29sZGllcnMlMjBzaWxob3VldHRlJTIwc3VucmlzZXxlbnwwfHx8fDE3NzU0MDA2MDl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Silhouette of soldiers standing during sunset. Great for About Us or motivation."
+      },
+      {
+        "category": "success_wall",
+        "url": "https://images.unsplash.com/photo-1737735509071-fa5c5f8a6e99?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxtaWxpdGFyeSUyMGdyYWR1YXRpb24lMjBwYXJhZGV8ZW58MHx8fHwxNzc1NDAwNjE3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "A group of people in uniform marching. Use for Results/Graduation/Success Wall."
+      },
+      {
+        "category": "sports_track",
+        "url": "https://images.pexels.com/photos/18502968/pexels-photo-18502968.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Empty red running track. Good for Ground Training info."
+      },
+      {
+        "category": "classroom_study",
+        "url": "https://images.unsplash.com/photo-1758270704384-9df36d94a29d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwyfHxzdHVkZW50cyUyMGNsYXNzcm9vbSUyMHN0dWR5aW5nfGVufDB8fHx8MTc3NTQwMDYxMHww&ixlib=rb-4.1.0&q=85",
+        "description": "Students listening attentively in a lecture hall. Good for Academic Courses info."
+      }
+    ]
+  },
+  "component_guidelines": {
+    "forms": "Use Shadcn Form, Input, Select. Strip default look and apply 1px solid border (border-border). Focus ring must be Saffron.",
+    "tables": "Shadcn Table. Zebra striping (bg-muted/50 on even rows) for high readability in Admin.",
+    "charts": "Recharts / Shadcn Charts. Use Navy, Olive, and Saffron colors for data visualization.",
+    "cards": "Raw HTML + Tailwind for Marketing layouts to achieve asymmetry. Shadcn Cards for Admin Dashboard."
+  },
+  "testing_attributes": {
+    "rule": "All interactive and key informational elements MUST include a data-testid attribute.",
+    "convention": "kebab-case, role-based (e.g., data-testid='admin-login-submit', data-testid='student-attendance-table')"
+  },
+  "internationalization": {
+    "rule": "Public website content must support English and Marathi. Design should accommodate slightly longer Marathi text without breaking the grid."
+  },
+  "instructions_to_main_agent": {
+    "1": "DO NOT USE PLACEHOLDER IMAGES. Use the exact URLs provided in 'icons_and_assets'. Use a Lucide Shield icon + text for the Academy Logo.",
+    "2": "Apply the HSL colors accurately in tailwind.config.js as instructed. Follow the typography rules strictly.",
+    "3": "Build the Public site with Marketing strategies (Tetris grid, bold hero) and the Admin site with Dashboard strategies (Control Room grid, dense data).",
+    "4": "The app is hybrid. Ensure clear navigation distinction between the Public Marketing pages and the Admin Dashboard."
+  }
+}

@@ -68,6 +68,11 @@ export default function PublicLayout() {
                 Admin Login
               </Button>
             </Link>
+            <Link to="/student/login">
+              <Button size="sm" variant="outline" className="ml-1 font-heading text-xs tracking-wider uppercase" data-testid="student-portal-link">
+                Student Portal
+              </Button>
+            </Link>
           </nav>
 
           {/* Mobile Menu Toggle */}
@@ -86,6 +91,9 @@ export default function PublicLayout() {
             ))}
             <Link to="/admin/login" className="block px-3 py-2.5 text-sm font-medium text-accent">
               Admin Login
+            </Link>
+            <Link to="/student/login" className="block px-3 py-2.5 text-sm font-medium text-accent">
+              Student Portal
             </Link>
           </div>
         )}

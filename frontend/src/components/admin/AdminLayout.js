@@ -4,7 +4,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import {
   LayoutDashboard, Users, GraduationCap, BookOpen, Layers,
   DollarSign, CalendarCheck, Trophy, UserPlus, Settings,
-  LogOut, Menu, X, Shield, ChevronDown, Bell
+  LogOut, Menu, X, Shield, ChevronDown, Bell, FileQuestion,
+  ClipboardList, Award
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -15,6 +16,9 @@ const navItems = [
   { to: "/admin/batches", icon: Layers, label: "Batches" },
   { to: "/admin/fees", icon: DollarSign, label: "Fees & Payments" },
   { to: "/admin/attendance", icon: CalendarCheck, label: "Attendance" },
+  { to: "/admin/questions", icon: FileQuestion, label: "Question Bank" },
+  { to: "/admin/exams", icon: ClipboardList, label: "Exams" },
+  { to: "/admin/dps", icon: Award, label: "Daily Practice" },
   { to: "/admin/alumni", icon: Trophy, label: "Alumni / Success Wall" },
   { to: "/admin/leads", icon: UserPlus, label: "Leads / CRM" },
   { to: "/admin/settings", icon: Settings, label: "Settings" },

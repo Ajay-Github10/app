@@ -218,6 +218,208 @@ class LakshyaAPITester:
         
         return all(results)
 
+    def test_student_portal_login(self):
+        """Test student portal login"""
+        success, response = self.run_test(
+            "Student Portal Login",
+            "POST",
+            "student-portal/login",
+            200,
+            data={"email": "9800000000", "password": "9800000000"},
+            auth_required=False
+        )
+        if success and 'data' in response:
+            self.student_token = response['data'].get('access_token')
+            self.log(f"✅ Student login successful, token obtained")
+            return True
+        return False
+
+    def test_student_portal_endpoints(self):
+        """Test student portal endpoints"""
+        results = []
+        
+        # Store original token and use student token
+        original_token = self.token
+        if hasattr(self, 'student_token'):
+            self.token = self.student_token
+        
+        # Dashboard
+        success, _ = self.run_test("Student Dashboard", "GET", "student-portal/dashboard", 200)
+        results.append(success)
+        
+        # Attendance
+        success, _ = self.run_test("Student Attendance", "GET", "student-portal/attendance", 200)
+        results.append(success)
+        
+        # Fees
+        success, _ = self.run_test("Student Fees", "GET", "student-portal/fees", 200)
+        results.append(success)
+        
+        # Results
+        success, _ = self.run_test("Student Results", "GET", "student-portal/results", 200)
+        results.append(success)
+        
+        # Available Exams
+        success, _ = self.run_test("Student Available Exams", "GET", "student-portal/exams", 200)
+        results.append(success)
+        
+        # Restore original token
+        self.token = original_token
+        
+        return all(results)
+
+    def test_questions_endpoints(self):
+        """Test question bank endpoints"""
+        results = []
+        
+        # List questions
+        success, response = self.run_test("List Questions", "GET", "questions", 200)
+        results.append(success)
+        
+        # Create question
+        question_data = {
+            "text": "What is the capital of India?",
+            "option_a": "Mumbai",
+            "option_b": "Delhi",
+            "option_c": "Kolkata",
+            "option_d": "Chennai",
+            "correct_option": "b",
+            "marks": 1,
+            "negative_marks": 0.25,
+            "difficulty": "easy",
+            "subject": "General Knowledge",
+            "topic": "Geography"
+        }
+        success, response = self.run_test("Create Question", "POST", "questions", 200, question_data)
+        results.append(success)
+        
+        return all(results)
+
+    def test_exams_endpoints(self):
+        """Test exam engine endpoints"""
+        results = []
+        
+        # List exams
+        success, response = self.run_test("List Exams", "GET", "exams", 200)
+        results.append(success)
+        
+        # Get questions for exam creation
+        success, questions_response = self.run_test("Get Questions for Exam", "GET", "questions?limit=5", 200)
+        results.append(success)
+        
+        if success and questions_response.get('data'):
+            question_ids = [q['id'] for q in questions_response['data'][:3]]
+            
+            # Create exam
+            exam_data = {
+                "title": "Test Mock Exam",
+                "exam_type": "mock_exam",
+                "duration_minutes": 30,
+                "total_marks": 3,
+                "passing_marks": 2,
+                "question_ids": question_ids,
+                "is_active": True,
+                "scheduled_date": "2025-01-15"
+            }
+            success, exam_response = self.run_test("Create Exam", "POST", "exams", 200, exam_data)
+            results.append(success)
+            
+            if success and exam_response.get('data'):
+                exam_id = exam_response['data']['id']
+                
+                # Test exam submission with student token
+                if hasattr(self, 'student_token'):
+                    original_token = self.token
+                    self.token = self.student_token
+                    
+                    # Take exam
+                    success, take_response = self.run_test("Take Exam", "GET", f"exams/{exam_id}/take", 200)
+                    results.append(success)
+                    
+                    # Submit exam
+                    if success and take_response.get('data', {}).get('questions'):
+                        answers = {}
+                        for q in take_response['data']['questions'][:2]:  # Answer first 2 questions
+                            answers[q['id']] = 'a'  # Just pick option 'a'
+                        
+                        submit_data = {"answers": answers}
+                        success, _ = self.run_test("Submit Exam", "POST", f"exams/{exam_id}/submit", 200, submit_data)
+                        results.append(success)
+                    
+                    # Restore admin token
+                    self.token = original_token
+        
+        return all(results)
+
+    def test_dps_endpoints(self):
+        """Test DPS (Daily Practice Session) endpoints"""
+        results = []
+        
+        # List DPS sessions
+        success, _ = self.run_test("List DPS Sessions", "GET", "dps", 200)
+        results.append(success)
+        
+        # Get today's DPS (with student token)
+        if hasattr(self, 'student_token'):
+            original_token = self.token
+            self.token = self.student_token
+            
+            success, dps_response = self.run_test("Today's DPS", "GET", "dps/today", 200)
+            results.append(success)
+            
+            # Restore admin token
+            self.token = original_token
+        
+        return all(results)
+
+    def test_pdf_receipt(self):
+        """Test PDF receipt generation"""
+        # First create a fee payment to get a payment ID
+        student_data = {
+            "name": "Receipt Test Student",
+            "mobile": "9999999999",
+            "email": "receipt@test.com",
+            "target_exam": "Army GD"
+        }
+        success, student_response = self.run_test("Create Student for Receipt", "POST", "students", 200, student_data)
+        
+        if success and student_response.get('data'):
+            student_id = student_response['data']['id']
+            
+            # Create fee payment
+            fee_data = {
+                "student_id": student_id,
+                "amount": 1000,
+                "payment_method": "cash",
+                "notes": "Test payment for PDF receipt"
+            }
+            success, payment_response = self.run_test("Create Fee Payment", "POST", "fees/collect", 200, fee_data)
+            
+            if success and payment_response.get('data'):
+                payment_id = payment_response['data']['id']
+                
+                # Test PDF generation (expect 200 with PDF content)
+                url = f"{self.base_url}/api/receipt/{payment_id}/pdf"
+                headers = {'Authorization': f'Bearer {self.token}'}
+                
+                try:
+                    response = requests.get(url, headers=headers)
+                    if response.status_code == 200 and response.headers.get('content-type') == 'application/pdf':
+                        self.tests_run += 1
+                        self.tests_passed += 1
+                        self.log("✅ PDF Receipt Generation - Status: 200", "PASS")
+                        return True
+                    else:
+                        self.tests_run += 1
+                        self.log(f"❌ PDF Receipt Generation - Expected PDF, got {response.status_code}", "FAIL")
+                        return False
+                except Exception as e:
+                    self.tests_run += 1
+                    self.log(f"❌ PDF Receipt Generation - Error: {str(e)}", "ERROR")
+                    return False
+        
+        return False
+
     def run_all_tests(self):
         """Run comprehensive backend API tests"""
         self.log("🚀 Starting Lakshya Defence Academy Backend API Tests")
@@ -234,6 +436,10 @@ class LakshyaAPITester:
             return False
         
         self.test_auth_me()
+        
+        # Test student portal login
+        self.log("\n👨‍🎓 Testing Student Portal Login...")
+        self.test_student_portal_login()
         
         # Test all modules
         self.log("\n👥 Testing Student Management...")
@@ -259,6 +465,22 @@ class LakshyaAPITester:
         
         self.log("\n⚙️ Testing Settings...")
         self.test_settings_endpoints()
+        
+        # Test Phase 2 features
+        self.log("\n🎯 Testing Question Bank...")
+        self.test_questions_endpoints()
+        
+        self.log("\n📝 Testing Exam Engine...")
+        self.test_exams_endpoints()
+        
+        self.log("\n📅 Testing DPS System...")
+        self.test_dps_endpoints()
+        
+        self.log("\n👨‍🎓 Testing Student Portal...")
+        self.test_student_portal_endpoints()
+        
+        self.log("\n📄 Testing PDF Receipt Generation...")
+        self.test_pdf_receipt()
         
         # Print summary
         self.log(f"\n📊 Test Summary:")
